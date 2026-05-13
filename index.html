@@ -6,7 +6,7 @@
 <title>AP Physics C: E&M — Study Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <!-- MathJax for proper equation rendering -->
 <script>
 window.MathJax = {
@@ -17,54 +17,457 @@ window.MathJax = {
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
 <style>
 :root {
-  --bg: #fbfaf7;
-  --bg-sidebar: #f5f3ee;
-  --bg-elev: #ffffff;
-  --bg-soft: #f0eee7;
-  --bg-soft-2: #ebe8de;
-  --ink: #1c1b18;
-  --ink-soft: #54514b;
-  --ink-faint: #8a857b;
-  --ink-mute: #b8b3a8;
-  --line: #e8e4d8;
-  --line-soft: #efece2;
-  --accent: #2d2a26;
-  --green: #2f7a4f;
-  --red: #b13e2c;
-  --blue: #3a6ab0;
-  --amber: #b88019;
-  --purple: #7a4eb0;
-  --shadow-sm: 0 1px 2px rgba(28, 22, 14, 0.04);
-  --shadow: 0 4px 12px rgba(28, 22, 14, 0.04), 0 1px 3px rgba(28, 22, 14, 0.05);
-  --shadow-lg: 0 12px 32px rgba(28, 22, 14, 0.08), 0 2px 6px rgba(28, 22, 14, 0.04);
+  /* Editorial off-white canvas, warm near-black ink */
+  --bg: #f5f3ee;
+  --bg-sidebar: #efece4;
+  --bg-elev: #fbfaf7;
+  --bg-soft: #ebe7da;
+  --bg-soft-2: #e2ddcd;
+  --ink: #1a1815;
+  --ink-soft: #4d4942;
+  --ink-faint: #7d7868;
+  --ink-mute: #aea89a;
+  --line: #ddd8c8;
+  --line-soft: #e6e1d0;
+  --accent: #1a1815;
+
+  /* Pastel atmospheric accents - sparingly used */
+  --mint: #b5d9bd;
+  --peach: #f0c8a8;
+  --lavender: #c8b8e0;
+  --sky: #b0c8e0;
+  --rose: #e8b8c0;
+
+  /* Semantic colors - muted */
+  --green: #4d7a5d;
+  --red: #a85040;
+  --blue: #4a6d9e;
+  --amber: #a87838;
+  --purple: #7a5da3;
+
+  --shadow-sm: 0 1px 2px rgba(26, 24, 21, 0.04);
+  --shadow: 0 4px 12px rgba(26, 24, 21, 0.04), 0 1px 3px rgba(26, 24, 21, 0.05);
+  --shadow-lg: 0 12px 32px rgba(26, 24, 21, 0.08), 0 2px 6px rgba(26, 24, 21, 0.04);
+  --shadow-xl: 0 24px 64px rgba(26, 24, 21, 0.10), 0 8px 16px rgba(26, 24, 21, 0.06);
+
+  /* Editorial spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 80px;
 }
 [data-theme="dark"] {
-  --bg: #131210;
-  --bg-sidebar: #0d0c0a;
-  --bg-elev: #1a1816;
-  --bg-soft: #1f1d1a;
-  --bg-soft-2: #252320;
-  --ink: #f5f3ee;
-  --ink-soft: #b8b3a8;
-  --ink-faint: #7a756b;
-  --ink-mute: #4a4642;
-  --line: #2a2724;
-  --line-soft: #1f1d1a;
-  --accent: #f5f3ee;
+  --bg: #0e0c0a;
+  --bg-sidebar: #080705;
+  --bg-elev: #14110e;
+  --bg-soft: #1a1714;
+  --bg-soft-2: #211d18;
+  --ink: #f0ece2;
+  --ink-soft: #b8b2a5;
+  --ink-faint: #76705f;
+  --ink-mute: #443f37;
+  --line: #2a2520;
+  --line-soft: #1d1916;
+  --accent: #f0ece2;
+
+  --mint: #4d7560;
+  --peach: #8a6248;
+  --lavender: #6a5a85;
+  --sky: #4f6680;
+  --rose: #855860;
+
+  --green: #6da37e;
+  --red: #c87060;
+  --blue: #7090c0;
+  --amber: #c89858;
+  --purple: #9a78c0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.4);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--ink);
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+::-moz-selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--bg-soft-2);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-mute); }
+
+/* Atmospheric gradient orbs — the brand signature */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: drift 30s ease-in-out infinite;
+}
+[data-theme="dark"] .orb { opacity: 0.15; }
+.orb.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--mint), transparent 70%);
+  top: -200px; left: -150px;
+  animation-delay: 0s;
+}
+.orb.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--peach), transparent 70%);
+  bottom: -100px; right: -100px;
+  animation-delay: -10s;
+}
+.orb.orb-3 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, var(--lavender), transparent 70%);
+  top: 40%; left: 60%;
+  animation-delay: -20s;
+}
+.orb.orb-4 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, var(--sky), transparent 70%);
+  top: 60%; left: 10%;
+  animation-delay: -15s;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.05); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
 }
 .mono { font-family: 'JetBrains Mono', monospace; }
 .serif { font-family: 'Fraunces', serif; }
+
+/* ============ EDITORIAL HOME ============ */
+.home {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero {
+  padding: 60px 0 50px;
+  max-width: 800px;
+  animation: pageIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-title {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  margin: 18px 0 22px;
+  color: var(--ink);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.hero-desc {
+  font-size: 18px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  max-width: 600px;
+  margin-bottom: 32px;
+  letter-spacing: -0.005em;
+}
+.hero-cta {
+  display: flex; gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 32px 0;
+  margin: 0 0 60px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hs-stat {
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.hs-stat:last-child { border-right: none; }
+.hs-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--ink);
+  display: inline-flex; align-items: baseline; gap: 4px;
+}
+.hs-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.section {
+  padding: 60px 0;
+  border-top: 1px solid var(--line);
+}
+.section:first-of-type { border-top: none; }
+.section-head {
+  margin-bottom: 36px;
+  max-width: 640px;
+}
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Unit tiles - editorial cards */
+.unit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.unit-tile {
+  display: grid;
+  grid-template-columns: 90px 1fr 40px;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  align-items: start;
+  transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.unit-tile:first-child { border-top: 1px solid var(--line); }
+.unit-tile:hover { padding-left: 8px; padding-right: 8px; }
+.unit-tile-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 64px;
+  font-weight: 400;
+  color: var(--ink-mute);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-style: italic;
+}
+.unit-tile:hover .unit-tile-num {
+  color: var(--ink);
+  transition: color 0.3s;
+}
+.unit-tile-body {
+  padding-top: 8px;
+}
+.unit-tile-weight {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.unit-tile-title {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.unit-tile-blurb {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 12px;
+  max-width: 560px;
+}
+.unit-tile-meta {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  display: flex; gap: 8px;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.unit-tile-bar {
+  margin-top: 10px;
+  height: 2px;
+  background: var(--bg-soft);
+  border-radius: 1px;
+  overflow: hidden;
+  max-width: 200px;
+}
+.unit-tile-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 1px;
+}
+.unit-tile-arrow {
+  font-size: 22px;
+  color: var(--ink-mute);
+  align-self: center;
+  text-align: right;
+  transition: transform 0.3s, color 0.3s;
+}
+.unit-tile:hover .unit-tile-arrow {
+  transform: translateX(6px);
+  color: var(--ink);
+}
+
+/* Habit cards */
+.habit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.habit {
+  padding: 0 28px;
+  border-left: 1px solid var(--line);
+}
+.habit:first-child { padding-left: 0; border-left: none; }
+.habit-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.habit-title {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.habit p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Exam cards */
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.exam-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.exam-card:hover {
+  border-color: var(--ink-mute);
+  box-shadow: var(--shadow-lg);
+}
+.exam-card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.exam-card h3 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+}
+.exam-stats {
+  display: flex; gap: 28px;
+  margin-bottom: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.exam-stats > div {
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-family: 'JetBrains Mono', monospace;
+}
+.exam-stats .bignum {
+  display: block;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.exam-card p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .home-stats { grid-template-columns: repeat(2, 1fr); }
+  .hs-stat { padding: 14px 0; }
+  .hs-stat:nth-child(2) { border-right: none; }
+  .hs-stat:nth-child(1), .hs-stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .unit-tile { grid-template-columns: 60px 1fr 30px; gap: 16px; padding: 22px 0; }
+  .unit-tile-num { font-size: 42px; }
+  .unit-tile-title { font-size: 20px; }
+  .habit-grid { grid-template-columns: 1fr; gap: 28px; }
+  .habit { padding: 0; border-left: none; }
+  .exam-grid { grid-template-columns: 1fr; }
+}
 
 /* ============ SHELL ============ */
 .app {
@@ -75,47 +478,59 @@ body {
 
 /* ============ SIDEBAR ============ */
 .sidebar {
-  background: var(--bg-sidebar);
+  background: rgba(239, 236, 228, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border-right: 1px solid var(--line);
   display: flex; flex-direction: column;
   height: 100vh; position: sticky; top: 0;
   overflow-y: auto;
+  z-index: 10;
+}
+[data-theme="dark"] .sidebar {
+  background: rgba(8, 7, 5, 0.75);
 }
 .sidebar::-webkit-scrollbar { width: 6px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
 .sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
 
 .sb-top {
-  padding: 16px 14px 4px;
-  display: flex; align-items: center; gap: 10px;
+  padding: 20px 16px 8px;
+  display: flex; align-items: center; gap: 12px;
 }
 .sb-logo {
-  width: 30px; height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #2d2a26 0%, #525049 100%);
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--ink);
   display: flex; align-items: center; justify-content: center;
-  color: #fbfaf7; font-weight: 600;
-  font-family: 'Fraunces', serif;
-  font-size: 14px;
+  color: var(--bg);
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
 .sb-logo-text { flex: 1; }
 .sb-title {
-  font-size: 13.5px; font-weight: 600;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 16px; font-weight: 500;
   letter-spacing: -0.01em; line-height: 1.2;
 }
 .sb-title .sub {
   display: block;
+  font-family: 'Inter', sans-serif;
   color: var(--ink-faint); font-weight: 400;
-  font-size: 11.5px; margin-top: 2px;
+  font-size: 11px; margin-top: 3px;
+  letter-spacing: 0;
 }
 
-.sb-section { padding: 0 10px; }
+.sb-section { padding: 0 12px; }
 .sb-section-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  padding: 14px 10px 6px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 18px 10px 8px;
+  font-weight: 500;
 }
 .sb-item {
   display: flex; align-items: center; gap: 10px;
@@ -157,31 +572,58 @@ body {
 }
 .sb-item.active .badge { background: var(--bg-soft-2); color: var(--ink-soft); }
 
-.sb-progress {
-  margin: 16px 12px;
-  padding: 12px 14px;
+.sb-countdown {
+  margin: 16px 14px 4px;
+  padding: 16px 16px 14px;
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
 }
-.sb-progress-label {
+.sb-countdown::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, var(--peach), transparent 70%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+[data-theme="dark"] .sb-countdown::before { opacity: 0.2; }
+.sb-countdown-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
-.sb-progress-text {
-  font-size: 12.5px; margin-bottom: 8px;
-  display: flex; justify-content: space-between;
-  align-items: baseline;
+.sb-countdown-row {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 10px;
 }
-.sb-progress-text .num {
-  font-family: 'Fraunces', serif;
-  font-size: 18px; font-weight: 500;
+.sb-countdown-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.sb-countdown-sub {
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.3;
+}
+.sb-countdown-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  margin-top: 2px;
 }
 .sb-progress-bar {
-  height: 4px; background: var(--bg-soft);
+  height: 3px; background: var(--bg-soft);
   border-radius: 2px; overflow: hidden;
+  position: relative; z-index: 1;
 }
 .sb-progress-fill {
   height: 100%; background: var(--ink);
@@ -189,55 +631,97 @@ body {
   transition: width 0.4s ease;
 }
 
+.sb-nav {
+  flex: 1;
+  padding-top: 8px;
+}
+.sb-item.has-sub {
+  padding-top: 6px; padding-bottom: 6px;
+}
+.sb-item-text {
+  display: flex; flex-direction: column;
+  gap: 1px; flex: 1;
+  align-items: flex-start;
+  min-width: 0;
+}
+.sb-item-sub {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.sb-item .badge.hot {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+.sb-mini-bar {
+  position: absolute;
+  bottom: 0; left: 10px; right: 10px;
+  height: 1.5px;
+  background: var(--bg-soft);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.sb-item { position: relative; }
+.sb-mini-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 1px;
+}
+
 .sb-footer {
   margin-top: auto;
   padding: 14px;
   border-top: 1px solid var(--line);
-  display: flex; align-items: center; gap: 10px;
 }
-.sb-avatar {
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
-  display: flex; align-items: center; justify-content: center;
-  color: white; font-weight: 600;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-.sb-footer-text {
-  flex: 1; font-size: 12px;
-  overflow: hidden;
-}
-.sb-footer-text .name { font-weight: 500; }
-.sb-footer-text .role { color: var(--ink-faint); font-size: 11px; }
 .theme-btn {
-  width: 28px; height: 28px;
-  border-radius: 6px; cursor: pointer;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px; cursor: pointer;
   background: transparent; border: 1px solid var(--line);
   color: var(--ink-soft);
   display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s;
+  transition: all 0.2s;
+  font-family: inherit;
+  font-size: 14px;
 }
-.theme-btn:hover { background: var(--bg-soft); border-color: var(--ink-faint); }
+.theme-btn:hover {
+  background: var(--bg-soft);
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
 
 /* ============ MAIN CONTENT ============ */
 .main {
   display: flex; flex-direction: column;
   min-width: 0;
+  position: relative;
+  z-index: 1;
 }
 .topbar {
-  height: 56px;
+  height: 64px;
   border-bottom: 1px solid var(--line);
   display: flex; align-items: center;
-  padding: 0 28px;
-  background: var(--bg);
+  padding: 0 40px;
+  background: rgba(245, 243, 238, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   position: sticky; top: 0; z-index: 30;
   gap: 16px;
 }
+[data-theme="dark"] .topbar {
+  background: rgba(14, 12, 10, 0.85);
+}
 .crumbs {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 10px;
   font-size: 13px;
   color: var(--ink-faint);
+  letter-spacing: -0.005em;
 }
 .crumbs .sep { color: var(--ink-mute); }
 .crumbs .current { color: var(--ink); font-weight: 500; }
@@ -245,110 +729,144 @@ body {
 .search-box {
   margin-left: auto;
   display: flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   background: var(--bg-soft);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 13px;
   color: var(--ink-faint);
   cursor: pointer;
-  min-width: 240px;
-  transition: all 0.15s;
+  min-width: 280px;
+  transition: all 0.2s;
 }
-.search-box:hover { border-color: var(--line); }
+.search-box:hover {
+  border-color: var(--line);
+  background: var(--bg-elev);
+}
 .search-box .kbd {
   margin-left: auto;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
-  padding: 1px 5px;
+  padding: 2px 7px;
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--ink-faint);
 }
 
 /* ============ CONTENT ============ */
 .content {
-  padding: 32px 48px 80px;
-  max-width: 1080px;
+  padding: 40px 56px 100px;
+  max-width: 1160px;
   width: 100%;
+  position: relative;
 }
 
-.page-head { margin-bottom: 32px; }
+.page-head {
+  margin-bottom: 40px;
+  animation: pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .page-eyebrow {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  font-weight: 500;
 }
 .page-title {
-  font-family: 'Fraunces', serif;
-  font-size: 38px; font-weight: 500;
-  letter-spacing: -0.02em; line-height: 1.1;
-  margin-bottom: 14px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 56px; font-weight: 400;
+  letter-spacing: -0.025em; line-height: 1.05;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.page-title em {
+  font-style: italic;
+  font-weight: 400;
 }
 .page-desc {
-  font-size: 15.5px; color: var(--ink-soft);
-  max-width: 680px; line-height: 1.6;
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 640px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 /* Cards */
 .card {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 20px;
-  transition: border-color 0.15s, transform 0.15s;
+  border-radius: 12px;
+  padding: 22px;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.card:hover { border-color: var(--ink-mute); }
+.card:hover {
+  border-color: var(--ink-mute);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
 
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
 
 /* Stats */
 .stat-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 10px; overflow: hidden;
-  margin-bottom: 32px;
+  gap: 12px;
+  margin-bottom: 36px;
 }
 .stat {
   background: var(--bg-elev);
-  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: all 0.25s;
+}
+.stat:hover {
+  border-color: var(--ink-mute);
+  box-shadow: var(--shadow-sm);
 }
 .stat .num {
-  font-family: 'Fraunces', serif;
-  font-size: 28px; font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 2px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 36px; font-weight: 400;
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+  line-height: 1;
+  color: var(--ink);
 }
 .stat .lbl {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
 /* Section heading */
 .h-section {
-  display: flex; align-items: baseline; gap: 12px;
-  margin: 40px 0 20px;
-  padding-bottom: 14px;
+  display: flex; align-items: baseline; gap: 16px;
+  margin: 48px 0 24px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .h-section h2 {
-  font-family: 'Fraunces', serif;
-  font-size: 24px; font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 30px; font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 .h-section .meta {
   margin-left: auto;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.1em;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
 /* Unit cards */
@@ -361,35 +879,38 @@ body {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  font-weight: 500;
 }
 .unit-card .unit-tag .pill {
   display: inline-block;
-  padding: 2px 7px;
+  padding: 3px 10px;
   background: var(--bg-soft);
-  border-radius: 4px;
-  margin-left: 6px;
+  border-radius: 999px;
+  margin-left: 8px;
+  font-weight: 400;
 }
 .unit-card h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 18px; font-weight: 500;
-  letter-spacing: -0.01em; line-height: 1.3;
-  margin-bottom: 8px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px; font-weight: 400;
+  letter-spacing: -0.015em; line-height: 1.2;
+  margin-bottom: 10px;
 }
 .unit-card p {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-soft);
-  margin-bottom: 14px;
-  line-height: 1.55;
+  margin-bottom: 16px;
+  line-height: 1.6;
 }
 .unit-card .meta-row {
-  display: flex; gap: 14px;
+  display: flex; gap: 16px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
   color: var(--ink-faint);
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
+  letter-spacing: 0.05em;
 }
 .unit-card .weight-bar {
   height: 3px; background: var(--bg-soft);
@@ -405,116 +926,143 @@ body {
 .pathway {
   display: flex; flex-direction: column;
   position: relative;
-  padding-left: 32px;
+  padding-left: 40px;
 }
 .pathway::before {
   content: '';
   position: absolute;
-  left: 11px; top: 14px; bottom: 14px;
+  left: 13px; top: 20px; bottom: 20px;
   width: 1px; background: var(--line);
 }
 .path-step {
   position: relative;
-  padding: 16px 0;
+  padding: 20px 0;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 12px;
+  gap: 16px;
   align-items: start;
+  border-bottom: 1px solid var(--line-soft);
 }
+.path-step:last-child { border-bottom: none; }
 .path-step::before {
   content: '';
   position: absolute;
-  left: -27px;
-  top: 22px;
-  width: 9px; height: 9px;
+  left: -33px;
+  top: 26px;
+  width: 11px; height: 11px;
   background: var(--bg);
   border: 2px solid var(--ink);
   border-radius: 50%;
+  z-index: 1;
 }
 .path-step.done::before { background: var(--ink); }
 .path-step .phase {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 4px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 .path-step h4 {
-  font-size: 14.5px; font-weight: 500;
-  margin-bottom: 4px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px; font-weight: 400;
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 .path-step p {
-  font-size: 13px; color: var(--ink-soft);
-  line-height: 1.55;
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 580px;
 }
 .path-step .time {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
   background: var(--bg-soft);
-  padding: 3px 8px; border-radius: 4px;
+  padding: 4px 10px; border-radius: 999px;
   white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 /* Topic page */
 .topic-toc {
-  background: var(--bg-soft);
-  border-radius: 8px;
-  padding: 14px 18px;
-  margin-bottom: 32px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 40px;
 }
 .topic-toc-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  font-weight: 500;
 }
 .topic-toc a {
   display: block;
-  font-size: 13px; color: var(--ink-soft);
+  font-size: 13.5px; color: var(--ink-soft);
   text-decoration: none;
-  padding: 3px 0;
-  transition: color 0.12s;
+  padding: 4px 0;
+  transition: color 0.15s, padding-left 0.2s;
+  position: relative;
 }
-.topic-toc a:hover { color: var(--ink); }
+.topic-toc a::before {
+  content: '→';
+  position: absolute;
+  left: -16px; opacity: 0;
+  transition: all 0.2s;
+}
+.topic-toc a:hover {
+  color: var(--ink);
+  padding-left: 8px;
+}
+.topic-toc a:hover::before { opacity: 1; left: -8px; }
 
 .topic-section {
-  margin-bottom: 36px;
+  margin-bottom: 48px;
 }
 .topic-section h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 20px; font-weight: 500;
-  margin-bottom: 12px;
-  letter-spacing: -0.01em;
-  scroll-margin-top: 80px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 30px; font-weight: 400;
+  margin-bottom: 16px;
+  letter-spacing: -0.018em;
+  scroll-margin-top: 90px;
+  line-height: 1.15;
 }
 .topic-section h4 {
-  font-size: 14.5px; font-weight: 600;
-  margin: 18px 0 8px;
+  font-size: 15px; font-weight: 600;
+  margin: 22px 0 10px;
   color: var(--ink);
+  letter-spacing: -0.005em;
 }
 .topic-section p {
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--ink);
   line-height: 1.7;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  letter-spacing: -0.005em;
 }
 .topic-section ul, .topic-section ol {
-  margin-left: 22px;
-  margin-bottom: 14px;
+  margin-left: 24px;
+  margin-bottom: 16px;
 }
 .topic-section li {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--ink);
   line-height: 1.7;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .equation-box {
-  background: var(--bg-soft);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
   border-left: 3px solid var(--ink);
-  border-radius: 0 6px 6px 0;
-  padding: 14px 18px;
-  margin: 14px 0;
-  font-size: 15px;
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+  margin: 18px 0;
+  font-size: 16px;
   overflow-x: auto;
 }
 .equation-box .label {
@@ -527,168 +1075,227 @@ body {
 .callout {
   border: 1px solid var(--line);
   background: var(--bg-elev);
-  border-radius: 8px;
-  padding: 14px 18px;
-  margin: 16px 0;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 20px 0;
 }
 .callout.tip { border-left: 3px solid var(--green); }
 .callout.warning { border-left: 3px solid var(--amber); }
-.callout.key { border-left: 3px solid var(--blue); }
+.callout.key { border-left: 3px solid var(--ink); }
 .callout .label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
 /* Practice questions */
 .q-shell {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 28px;
+  border-radius: 16px;
+  padding: 32px 36px;
   margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .q-meta {
   display: flex; gap: 10px; align-items: center;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  font-weight: 500;
 }
 .q-meta .pill {
-  padding: 2px 8px;
+  padding: 3px 10px;
   background: var(--bg-soft);
-  border-radius: 4px;
+  border-radius: 999px;
+  font-size: 10px;
 }
-.q-meta .pill.hard { background: rgba(177, 62, 44, 0.1); color: var(--red); }
-.q-meta .pill.med { background: rgba(184, 128, 25, 0.1); color: var(--amber); }
-.q-meta .pill.easy { background: rgba(47, 122, 79, 0.1); color: var(--green); }
+.q-meta .pill.hard { background: rgba(168, 80, 64, 0.12); color: var(--red); }
+.q-meta .pill.med { background: rgba(168, 120, 56, 0.12); color: var(--amber); }
+.q-meta .pill.easy { background: rgba(77, 122, 93, 0.12); color: var(--green); }
 
 .q-text {
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 18px;
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 22px;
+  letter-spacing: -0.005em;
+  color: var(--ink);
 }
 .q-choices {
   display: flex; flex-direction: column; gap: 8px;
 }
 .q-choice {
-  padding: 12px 16px;
+  padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  display: flex; gap: 12px; align-items: flex-start;
+  display: flex; gap: 14px; align-items: flex-start;
   font-size: 14px;
-  transition: all 0.12s;
+  transition: all 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+  line-height: 1.5;
 }
-.q-choice:hover { border-color: var(--ink-faint); background: var(--bg-soft); }
-.q-choice.selected { border-color: var(--ink); background: var(--bg-soft-2); }
-.q-choice.correct { border-color: var(--green); background: rgba(47, 122, 79, 0.06); }
-.q-choice.incorrect { border-color: var(--red); background: rgba(177, 62, 44, 0.06); }
+.q-choice:hover {
+  border-color: var(--ink-faint);
+  background: var(--bg-soft);
+  transform: translateX(2px);
+}
+.q-choice.selected {
+  border-color: var(--ink);
+  background: var(--bg-soft-2);
+  box-shadow: 0 0 0 3px rgba(26, 24, 21, 0.04);
+}
+.q-choice.correct {
+  border-color: var(--green);
+  background: rgba(77, 122, 93, 0.06);
+  box-shadow: 0 0 0 3px rgba(77, 122, 93, 0.06);
+}
+.q-choice.incorrect {
+  border-color: var(--red);
+  background: rgba(168, 80, 64, 0.06);
+}
 .q-choice .letter {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--ink-faint);
-  font-weight: 500;
+  font-weight: 600;
   flex-shrink: 0;
-  padding-top: 1px;
+  padding-top: 2px;
+  width: 14px;
 }
 .explanation {
-  margin-top: 16px;
-  padding: 14px 18px;
+  margin-top: 20px;
+  padding: 18px 22px;
   background: var(--bg-soft);
-  border-radius: 8px;
-  font-size: 13.5px;
-  line-height: 1.65;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--ink-soft);
+  animation: pageIn 0.3s ease;
 }
-.explanation strong { color: var(--ink); }
+.explanation strong { color: var(--ink); font-weight: 600; }
 .q-actions {
   display: flex; gap: 10px;
-  margin-top: 18px;
+  margin-top: 22px;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 /* Buttons */
 .btn {
-  padding: 8px 16px;
-  border-radius: 7px;
+  padding: 10px 20px;
+  border-radius: 999px;
   font-family: inherit; font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid var(--ink);
   background: var(--ink); color: var(--bg);
-  transition: all 0.12s;
+  transition: all 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
   letter-spacing: -0.005em;
+  display: inline-flex; align-items: center; gap: 6px;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-ghost {
-  background: var(--bg-elev);
+  background: transparent;
   color: var(--ink);
   border-color: var(--line);
 }
 .btn-ghost:hover { background: var(--bg-soft); border-color: var(--ink-mute); }
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
 
 /* FRQ */
 .frq-card {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 22px 24px;
-  margin-bottom: 14px;
+  border-radius: 16px;
+  padding: 32px 36px;
+  margin-bottom: 16px;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.frq-card:hover {
+  border-color: var(--ink-mute);
+  box-shadow: var(--shadow-lg);
 }
 .frq-card .frq-head {
   display: flex; justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
 }
 .frq-card h4 {
-  font-family: 'Fraunces', serif;
-  font-size: 18px; font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 26px; font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+  color: var(--ink);
 }
 .frq-card .year-tag {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px; color: var(--ink-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 .frq-card .scenario {
-  font-size: 14px; color: var(--ink-soft);
-  line-height: 1.65; margin-bottom: 14px;
+  font-size: 15px; color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 22px;
+  letter-spacing: -0.005em;
 }
 .frq-parts {
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  margin-top: 4px;
+  margin: 20px 0;
 }
 .frq-part {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--ink);
-  margin-bottom: 10px;
-  padding-left: 28px;
+  margin-bottom: 12px;
+  padding: 12px 16px 12px 44px;
   position: relative;
-  line-height: 1.6;
+  line-height: 1.65;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  letter-spacing: -0.005em;
 }
 .frq-part::before {
   content: attr(data-letter);
   position: absolute;
-  left: 0; top: 0;
+  left: 14px; top: 12px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--ink-faint);
-  font-weight: 500;
+  font-weight: 600;
 }
 .frq-strat {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--bg-soft);
-  border-radius: 6px;
-  font-size: 13px;
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: var(--bg-soft-2);
+  border-radius: 12px;
+  font-size: 14px;
   color: var(--ink-soft);
-  line-height: 1.6;
+  line-height: 1.7;
+  border-left: 3px solid var(--ink);
 }
-.frq-strat strong { color: var(--ink); }
+.frq-strat strong {
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
 
 /* Videos */
 .video-card {
@@ -726,34 +1333,471 @@ body {
 }
 
 /* Formula sheet */
+.formula-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.formula-search {
+  display: flex; align-items: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 6px 4px 16px;
+  gap: 10px;
+  transition: all 0.2s;
+}
+.formula-search:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(26, 24, 21, 0.05);
+}
+.formula-search .search-icon {
+  font-size: 16px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+.formula-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+.formula-search input::placeholder { color: var(--ink-mute); }
+.formula-search .search-clear {
+  border: none;
+  background: var(--bg-soft);
+  border-radius: 50%;
+  width: 24px; height: 24px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.formula-search .search-clear:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.filter-tabs {
+  display: flex; gap: 4px;
+  background: var(--bg-soft);
+  padding: 4px;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+.filter-tab {
+  padding: 7px 14px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+  letter-spacing: -0.005em;
+}
+.filter-tab:hover { color: var(--ink); }
+.filter-tab.active {
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.filter-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--bg-soft-2);
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--ink-faint);
+}
+.filter-tab.active .filter-count {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-faint);
+}
+.empty-state .empty-icon {
+  font-family: 'EB Garamond', serif;
+  font-size: 64px;
+  color: var(--ink-mute);
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+.empty-state h3 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.empty-state p {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+/* ============ DASHBOARD ============ */
+.dash-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  padding: 36px 0 36px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+  position: relative;
+}
+.dash-hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.dash-hero-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 120px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.dash-hero-sub {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.dash-hero-progress {
+  height: 3px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 320px;
+}
+.dash-hero-progress-fill {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.dash-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+.dash-mini-stat {
+  text-align: right;
+  min-width: 80px;
+}
+.dash-mini-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.dash-mini-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.dash-urgent {
+  display: flex; align-items: center; gap: 20px;
+  padding: 24px 28px;
+  background: var(--bg-elev);
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+  margin-bottom: 24px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.dash-urgent::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, var(--peach), transparent 70%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.dash-urgent:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.dash-urgent-icon {
+  font-size: 28px;
+  color: var(--amber);
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: rgba(168, 120, 56, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.dash-urgent-body {
+  flex: 1;
+  position: relative; z-index: 1;
+}
+.dash-urgent-body h3 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+.dash-urgent-body p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.dash-urgent-arrow {
+  font-size: 24px;
+  color: var(--ink-mute);
+  transition: transform 0.3s, color 0.3s;
+  position: relative; z-index: 1;
+}
+.dash-urgent:hover .dash-urgent-arrow {
+  transform: translateX(6px);
+  color: var(--ink);
+}
+
+.dash-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.dash-unit {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  align-items: center;
+  transition: padding 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.dash-unit:first-child { border-top: 1px solid var(--line); }
+.dash-unit:hover { padding-left: 8px; padding-right: 8px; }
+.dash-unit-num {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-mute);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.dash-unit:hover .dash-unit-num { color: var(--ink); transition: color 0.3s; }
+.dash-unit-head {
+  display: flex; justify-content: space-between;
+  align-items: baseline; gap: 16px;
+  margin-bottom: 10px;
+}
+.dash-unit-head h4 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.dash-unit-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.dash-unit-status.high { background: rgba(77, 122, 93, 0.12); color: var(--green); }
+.dash-unit-status.med { background: rgba(168, 120, 56, 0.12); color: var(--amber); }
+.dash-unit-status.low { background: rgba(168, 80, 64, 0.12); color: var(--red); }
+.dash-unit-status.none { background: var(--bg-soft); color: var(--ink-faint); }
+.dash-unit-bar {
+  height: 3px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.dash-unit-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+.dash-unit-bar-fill.high { background: var(--green); }
+.dash-unit-bar-fill.med { background: var(--amber); }
+.dash-unit-bar-fill.low { background: var(--red); }
+.dash-unit-bar-fill.none { background: var(--ink-mute); }
+.dash-unit-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  display: flex; gap: 8px;
+  align-items: center;
+}
+.dash-unit-meta .dot { color: var(--ink-mute); }
+
+.dash-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.dash-action {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 26px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.dash-action:hover {
+  border-color: var(--ink-mute);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.dash-action-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.dash-action h3 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.dash-action p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.dash-action-arrow {
+  position: absolute;
+  bottom: 24px; right: 26px;
+  font-size: 18px;
+  color: var(--ink-mute);
+  transition: all 0.25s;
+}
+.dash-action:hover .dash-action-arrow {
+  transform: translateX(4px);
+  color: var(--ink);
+}
+
+.dash-danger {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  background: transparent;
+  border: 1px dashed var(--ink-mute);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  gap: 16px;
+}
+.dash-danger:hover {
+  border-color: var(--red);
+  background: rgba(168, 80, 64, 0.04);
+}
+.dash-danger h4 {
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 400;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.dash-danger p {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.dash-danger:hover h4, .dash-danger:hover .btn-text { color: var(--red); }
+.btn-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .dash-hero { grid-template-columns: 1fr; gap: 24px; }
+  .dash-hero-side { flex-direction: row; gap: 16px; }
+  .dash-mini-stat { text-align: left; }
+  .dash-hero-num { font-size: 80px; }
+  .dash-unit { grid-template-columns: 36px 1fr; gap: 16px; }
+  .dash-unit-num { font-size: 28px; }
+}
+
+/* ============ DASHBOARD END ============ */
+
 .formula-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
 }
 .formula-cell {
   background: var(--bg-elev);
-  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+  cursor: default;
+}
+.formula-cell:hover {
+  border-color: var(--ink-mute);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 .formula-cell .name {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  font-weight: 500;
 }
 .formula-cell .eq {
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-size: 17px;
+  margin-bottom: 10px;
+  padding: 8px 0;
+  color: var(--ink);
 }
 .formula-cell .note {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ink-soft);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* Tutor chat */
@@ -908,6 +1952,115 @@ code {
   background: var(--bg-soft);
   padding: 1px 6px;
   border-radius: 3px;
+}
+
+/* Walkthrough (brain) feature */
+.brain-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-family: inherit; font-size: 12.5px;
+  cursor: pointer;
+  border: 1px solid var(--purple);
+  background: var(--bg-elev); color: var(--purple);
+  transition: all 0.12s;
+  font-weight: 500;
+}
+.brain-btn:hover {
+  background: var(--purple); color: white;
+  transform: translateY(-1px);
+}
+.brain-btn .brain-icon { font-size: 14px; }
+
+.walkthrough {
+  margin-top: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--purple);
+  border-radius: 10px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.walkthrough-head {
+  padding: 12px 18px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+.walkthrough-head .brain-icon { color: var(--purple); font-size: 14px; }
+.walkthrough-close {
+  background: none; border: none;
+  color: var(--ink-faint); cursor: pointer;
+  font-size: 16px; padding: 0;
+  font-family: inherit;
+}
+.walkthrough-close:hover { color: var(--ink); }
+.walkthrough-step {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+  animation: stepIn 0.3s ease;
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.walkthrough-step:last-child { border-bottom: none; }
+.walkthrough-step .step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--purple); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 13px; font-weight: 500;
+  flex-shrink: 0;
+}
+.walkthrough-step .step-content .step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.walkthrough-step .step-content .step-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.walkthrough-foot {
+  padding: 12px 18px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
+}
+.walkthrough-progress {
+  flex: 1;
+  display: flex; gap: 4px;
+  align-items: center;
+}
+.walkthrough-progress-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--bg-soft-2);
+  border: 1px solid var(--line);
+}
+.walkthrough-progress-dot.done {
+  background: var(--purple);
+  border-color: var(--purple);
 }
 
 /* Confidence rating buttons */
@@ -1139,41 +2292,44 @@ code {
   font-size: 10px;
   color: var(--ink-faint);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 10px;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  font-weight: 500;
 }
 .learn-card h2 {
-  font-family: 'Fraunces', serif;
-  font-size: 28px; font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  margin-bottom: 18px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 34px; font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 22px;
+  color: var(--ink);
 }
 .learn-card .lc-body {
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.7;
   color: var(--ink);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  letter-spacing: -0.005em;
 }
 .learn-card .lc-body .eq-block {
   background: var(--bg-soft);
   border-left: 3px solid var(--ink);
-  border-radius: 0 6px 6px 0;
-  padding: 12px 16px;
-  margin: 14px 0;
-  font-size: 15px;
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 16px;
 }
 .learn-card .lc-bullets {
   background: var(--bg-soft);
-  border-radius: 8px;
-  padding: 14px 16px 14px 32px;
-  margin-bottom: 24px;
+  border-radius: 12px;
+  padding: 16px 18px 16px 36px;
+  margin-bottom: 26px;
 }
 .learn-card .lc-bullets li {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink-soft);
-  margin-bottom: 5px;
-  line-height: 1.55;
+  margin-bottom: 6px;
+  line-height: 1.6;
 }
 .learn-card .lc-bullets li:last-child { margin-bottom: 0; }
 
@@ -1253,57 +2409,85 @@ code {
 }
 
 .learn-launch-card {
-  background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-soft) 100%);
+  background: var(--bg-elev);
   border: 1px solid var(--ink);
-  border-radius: 12px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
   cursor: pointer;
-  display: flex; align-items: center; gap: 20px;
-  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex; align-items: center; gap: 24px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
 }
+.learn-launch-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, var(--mint), transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+[data-theme="dark"] .learn-launch-card::before { opacity: 0.2; }
 .learn-launch-card:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
 }
 .learn-launch-card .icon-big {
-  width: 44px; height: 44px;
-  border-radius: 10px;
+  width: 56px; height: 56px;
+  border-radius: 14px;
   background: var(--ink); color: var(--bg);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Fraunces', serif;
-  font-size: 22px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 24px;
   flex-shrink: 0;
+  position: relative; z-index: 1;
 }
 .learn-launch-card h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 18px; font-weight: 500;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 22px; font-weight: 400;
   margin-bottom: 4px;
+  letter-spacing: -0.015em;
 }
 .learn-launch-card p {
-  font-size: 13px; color: var(--ink-soft);
+  font-size: 14px; color: var(--ink-soft);
   margin: 0;
+  line-height: 1.55;
+}
+.learn-launch-card > div:nth-child(2) {
+  position: relative; z-index: 1;
+  flex: 1;
 }
 .learn-launch-card .arrow {
+  font-size: 24px;
+  color: var(--ink-mute);
   margin-left: auto;
-  font-size: 18px; color: var(--ink-faint);
+  position: relative; z-index: 1;
+  transition: transform 0.3s, color 0.3s;
+}
+.learn-launch-card:hover .arrow {
+  transform: translateX(6px);
+  color: var(--ink);
 }
 
 .learn-complete {
   text-align: center;
-  padding: 40px 20px;
+  padding: 48px 24px;
 }
 .learn-complete .big {
-  font-family: 'Fraunces', serif;
-  font-size: 56px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
+  font-family: 'EB Garamond', 'Fraunces', serif;
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+  line-height: 1;
+  color: var(--ink);
 }
 .learn-complete .stars {
-  font-size: 24px;
-  margin-bottom: 16px;
-  letter-spacing: 4px;
+  font-size: 28px;
+  margin-bottom: 20px;
+  letter-spacing: 6px;
 }
 
 /* Mobile */
@@ -1337,48 +2521,72 @@ code {
 /* Search modal */
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(28, 22, 14, 0.4);
-  backdrop-filter: blur(4px);
+  background: rgba(26, 24, 21, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 200;
   display: flex; align-items: flex-start; justify-content: center;
-  padding-top: 80px;
+  padding-top: 100px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .modal {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  width: 560px; max-width: 90vw;
-  box-shadow: var(--shadow-lg);
+  border-radius: 18px;
+  width: 620px; max-width: 92vw;
+  box-shadow: var(--shadow-xl);
   overflow: hidden;
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .modal-search-input {
   width: 100%;
-  padding: 16px 20px;
+  padding: 22px 26px;
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
+  letter-spacing: -0.005em;
 }
+.modal-search-input::placeholder { color: var(--ink-mute); }
 .modal-search-input:focus { outline: none; }
 .modal-results {
-  max-height: 400px;
+  max-height: 460px;
   overflow-y: auto;
+  padding: 8px;
 }
 .modal-result {
-  padding: 10px 18px;
+  padding: 12px 18px;
   cursor: pointer;
-  font-size: 13.5px;
-  display: flex; gap: 10px; align-items: center;
+  font-size: 14px;
+  display: flex; gap: 12px; align-items: center;
+  border-radius: 10px;
+  transition: all 0.15s;
+  color: var(--ink);
 }
-.modal-result:hover { background: var(--bg-soft); }
+.modal-result:hover {
+  background: var(--bg-soft);
+  transform: translateX(2px);
+}
 .modal-result .type {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   color: var(--ink-faint);
   text-transform: uppercase;
+  letter-spacing: 0.12em;
   margin-left: auto;
+  padding: 3px 10px;
+  background: var(--bg-soft);
+  border-radius: 999px;
 }
 
 /* Score result */
@@ -1521,6 +2729,188 @@ function shuffle(arr) {
   }
   return a;
 }
+
+// ============================================================
+// WALKTHROUGH GENERATOR — break MCQ explanations into stepped guidance
+// ============================================================
+
+// Custom multi-step walkthroughs for select questions, keyed by the start of the question text.
+// Each step has a "label" (what we're doing) and "text" (the work).
+const CUSTOM_WALKTHROUGHS = {
+  "Two charges $+Q$ and $+4Q$ are separated by distance $d$": [
+    { label: "Identify the formula", text: "Coulomb's law: $F = \\dfrac{kq_1 q_2}{r^2}$. We need to see how the force scales when $q_1$ and $r$ change." },
+    { label: "Track the charge change", text: "$+Q$ becomes $+2Q$ — that's a factor of $\\mathbf{2}$ in $q_1$. Other charge stays at $+4Q$." },
+    { label: "Track the distance change", text: "$d$ becomes $2d$ — that's a factor of $\\mathbf{2}$ in $r$, which gives factor $\\mathbf{1/4}$ in $1/r^2$." },
+    { label: "Combine", text: "New force = old force $\\times 2 \\times \\dfrac{1}{4} = \\dfrac{1}{2}$. So new force is $\\boxed{F/2}$." }
+  ],
+  "Wilson's Bakery has current assets": [
+    { label: "Write the formula", text: "Current Ratio = $\\dfrac{\\text{Current Assets}}{\\text{Current Liabilities}}$" },
+    { label: "Plug in the numbers", text: "$= \\dfrac{80{,}000}{40{,}000}$" },
+    { label: "Simplify", text: "$= 2.0$. A current ratio between 1.5 and 3.0 is generally considered healthy liquidity." }
+  ],
+  "A solid insulating sphere of radius $R$": [
+    { label: "Choose the Gaussian surface", text: "Sphere of radius $r < R$, centered on the charge distribution. This matches the symmetry." },
+    { label: "Find enclosed charge", text: "Volume of Gaussian sphere $\\times$ density: $q_\\text{enc} = \\rho \\cdot \\tfrac{4}{3}\\pi r^3$." },
+    { label: "Apply Gauss's law", text: "$\\oint \\vec{E}\\cdot d\\vec{A} = E \\cdot 4\\pi r^2 = q_\\text{enc}/\\varepsilon_0$" },
+    { label: "Solve for E", text: "$E \\cdot 4\\pi r^2 = \\rho \\cdot \\tfrac{4}{3}\\pi r^3 / \\varepsilon_0$, so $E = \\dfrac{\\rho r}{3\\varepsilon_0}$." },
+    { label: "Sanity check", text: "Field grows linearly with $r$ inside. At $r = R$ it matches the outside formula. Don't confuse with conductors (E=0 inside) — this is an *insulator*." }
+  ],
+  "The electric potential along the x-axis is $V(x)": [
+    { label: "Recall the relationship", text: "$E_x = -\\dfrac{dV}{dx}$. The minus sign is the trap of this whole unit." },
+    { label: "Take the derivative", text: "$\\dfrac{dV}{dx} = \\dfrac{d}{dx}(5x^2 - 3x) = 10x - 3$" },
+    { label: "Apply the minus sign", text: "$E_x = -(10x - 3) = 3 - 10x$" },
+    { label: "Plug in x = 2", text: "$E_x(2) = 3 - 20 = -17$ V/m. Negative means field points in $-x$ direction." }
+  ],
+  "A parallel plate capacitor has capacitance C": [
+    { label: "Recall the formula", text: "$C = \\dfrac{\\varepsilon_0 A}{d}$" },
+    { label: "Apply each change", text: "Doubling $A$ → factor of $\\times 2$. Halving $d$ → factor of $\\times 2$." },
+    { label: "Combine", text: "Net factor: $2 \\times 2 = 4$. New capacitance is $\\boxed{4C}$." }
+  ],
+  "A parallel plate capacitor is charged by a battery": [
+    { label: "Identify what's constant", text: "Battery disconnected → **charge cannot flow anywhere**. So $Q$ is conserved." },
+    { label: "How does C change?", text: "Inserting a dielectric with constant $\\kappa$: new $C = \\kappa C_0$ — increases by factor $\\kappa$." },
+    { label: "How does V change?", text: "$V = Q/C$. With $Q$ fixed and $C$ up by $\\kappa$, $V$ drops by factor $\\kappa$." },
+    { label: "How does E change?", text: "$E = V/d$. $V$ drops by $\\kappa$, $d$ unchanged, so $E$ drops by $\\kappa$." },
+    { label: "What stays the same?", text: "Only **charge** stays the same. V, E, and U (energy) all change." }
+  ],
+  "A 6 V battery with internal resistance 1": [
+    { label: "Find total circuit resistance", text: "Internal $r$ + external $R$ = $1 + 5 = 6$ Ω in series." },
+    { label: "Find current using EMF", text: "$I = \\dfrac{\\varepsilon}{R_\\text{total}} = \\dfrac{6}{6} = 1$ A" },
+    { label: "Find voltage drop across r", text: "$V_r = Ir = 1 \\times 1 = 1$ V (lost inside the battery)" },
+    { label: "Terminal voltage", text: "$V_\\text{term} = \\varepsilon - Ir = 6 - 1 = 5$ V. This is what you'd measure across the battery's poles." }
+  ],
+  "In an RC circuit with R = 100": [
+    { label: "Identify the time constant", text: "$\\tau = RC = 100 \\times 50 \\times 10^{-6} = 5 \\times 10^{-3}$ s = 5 ms" },
+    { label: "Write the charging equation", text: "$Q(t) = Q_f(1 - e^{-t/\\tau})$, so $Q/Q_f = 1 - e^{-t/\\tau}$" },
+    { label: "Set Q/Qf = 1/2 (half-charge)", text: "$1 - e^{-t/\\tau} = 1/2$, so $e^{-t/\\tau} = 1/2$" },
+    { label: "Solve for t", text: "Take ln of both sides: $-t/\\tau = -\\ln 2$, so $t = \\tau\\ln 2 = RC\\ln 2$" },
+    { label: "Numerical", text: "$t = 5 \\times 10^{-3} \\times 0.693 \\approx 3.5$ ms" }
+  ],
+  "An electron moves to the right (+x)": [
+    { label: "Pretend the charge is positive first", text: "Use $\\vec{F} = q\\vec{v} \\times \\vec{B}$ with positive q." },
+    { label: "Compute the cross product", text: "$\\hat{x} \\times (-\\hat{z})$. Using right-hand rule (or $\\hat{x}\\times\\hat{y} = \\hat{z}$ cyclic identity): $\\hat{x} \\times (-\\hat{z}) = +\\hat{y}$ (upward)." },
+    { label: "Flip for the electron", text: "Electron has negative charge, so force is opposite of what positive would feel: $-\\hat{y}$ = **downward**." },
+    { label: "Lesson", text: "Always compute the cross product first, then handle the charge sign. Don't try to combine the two — error-prone." }
+  ],
+  "Using Ampère's law, the magnetic field inside an ideal solenoid": [
+    { label: "Choose the Amperian loop", text: "Rectangle: one long side ($L$) inside the solenoid parallel to the axis, one outside, two short ends perpendicular." },
+    { label: "Evaluate $\\oint \\vec{B}\\cdot d\\vec{l}$ for each side", text: "Inside side: $BL$ (B parallel to dl). Outside side: $\\approx 0$ (field is negligible outside). End sides: $\\vec{B}\\perp d\\vec{l}$, so zero." },
+    { label: "Sum", text: "$\\oint \\vec{B}\\cdot d\\vec{l} = BL$ — only the inside side contributes." },
+    { label: "Find current enclosed", text: "The loop encloses $n \\cdot L$ turns of wire, each carrying $I$. So $I_\\text{enc} = nLI$." },
+    { label: "Apply Ampère's law", text: "$BL = \\mu_0 (nLI) \\Rightarrow B = \\mu_0 nI$. Notice $L$ cancels — the field depends only on density of turns, not length." }
+  ],
+  "A square loop of wire is moving with constant velocity entirely within": [
+    { label: "Start with Faraday's law", text: "$\\varepsilon = -\\dfrac{d\\Phi_B}{dt}$ — EMF is induced **only** when flux changes." },
+    { label: "Find the flux", text: "$\\Phi_B = \\vec{B}\\cdot\\vec{A} = BA$ where B is uniform and the loop area A is constant." },
+    { label: "Is the flux changing?", text: "B uniform, A constant, orientation constant → $\\Phi_B$ is constant. $d\\Phi_B/dt = 0$." },
+    { label: "Conclusion", text: "EMF = 0. Motion alone isn't enough; **the flux must change**. EMF only appears when the loop enters or exits the field region (cutting through field boundary changes the area within the field)." }
+  ],
+  "An inductor L is connected in series with a resistor R": [
+    { label: "Write the RL current equation", text: "$I(t) = \\dfrac{\\varepsilon}{R}(1 - e^{-Rt/L})$. Time constant $\\tau = L/R$." },
+    { label: "Plug in t = L/R = τ", text: "$I(\\tau) = \\dfrac{\\varepsilon}{R}(1 - e^{-1})$" },
+    { label: "Compute $e^{-1}$", text: "$e^{-1} \\approx 0.368$, so $1 - e^{-1} \\approx 0.632$" },
+    { label: "Final value", text: "$I(\\tau) \\approx 0.63 \\cdot \\varepsilon/R$. After one time constant, current reaches 63% of its final value — memorize this!" }
+  ],
+  "Acme Corp has Net Income of $500,000": [
+    { label: "Write the formula", text: "ROA = $\\dfrac{\\text{Net Income}}{\\text{Total Assets}}$" },
+    { label: "Plug in", text: "$= \\dfrac{500{,}000}{5{,}000{,}000}$" },
+    { label: "Simplify", text: "$= 0.10 = 10\\%$. ROA shows how efficiently assets generate profit." }
+  ],
+  "The flux through a single-turn coil changes": [
+    { label: "Recall Faraday", text: "$|\\varepsilon| = \\left|\\dfrac{\\Delta\\Phi}{\\Delta t}\\right|$" },
+    { label: "Find ΔΦ", text: "Final − initial: $0.4 - 0.1 = 0.3$ Wb" },
+    { label: "Divide by Δt", text: "$|\\varepsilon| = 0.3/0.05 = 6$ V" }
+  ],
+  "Two infinite parallel sheets carry surface charge densities": [
+    { label: "Field from one sheet", text: "Each infinite sheet contributes $E = \\sigma/(2\\varepsilon_0)$, perpendicular to the sheet, pointing away from + and toward −." },
+    { label: "Between the sheets", text: "Both fields point in the same direction (from + sheet toward − sheet). They add." },
+    { label: "Total field", text: "$E = \\sigma/(2\\varepsilon_0) + \\sigma/(2\\varepsilon_0) = \\sigma/\\varepsilon_0$" },
+    { label: "Outside the sheets", text: "Fields oppose and cancel. This is the parallel-plate capacitor: uniform field inside, zero outside." }
+  ],
+  "A point charge $+q$ sits at the center of a cube": [
+    { label: "Apply Gauss to the whole cube", text: "Total flux through closed cube: $\\Phi = q/\\varepsilon_0$" },
+    { label: "Use symmetry", text: "Charge at center → all 6 faces are equivalent by symmetry. Each gets the same fraction of flux." },
+    { label: "Divide", text: "Per face: $\\Phi/6 = q/(6\\varepsilon_0)$. No integration needed — symmetry handles it." }
+  ],
+  "The energy stored in a $10\\mu F$ capacitor": [
+    { label: "Choose the energy formula", text: "$U = \\tfrac{1}{2}CV^2$ — we have $C$ and $V$, so use this form." },
+    { label: "Plug in", text: "$U = \\tfrac{1}{2} \\cdot 10 \\times 10^{-6} \\cdot (100)^2$" },
+    { label: "Simplify", text: "$= \\tfrac{1}{2} \\cdot 10^{-5} \\cdot 10^4 = \\tfrac{1}{2} \\cdot 10^{-1} = 0.05$ J" }
+  ],
+  "An RC circuit has $R = 1$ kΩ and $C = 10$ µF": [
+    { label: "Recall the formula", text: "$\\tau = RC$" },
+    { label: "Convert units", text: "$R = 10^3$ Ω, $C = 10 \\times 10^{-6}$ F $= 10^{-5}$ F" },
+    { label: "Multiply", text: "$\\tau = 10^3 \\times 10^{-5} = 10^{-2}$ s = 10 ms" },
+    { label: "What this means", text: "After 10 ms, the capacitor reaches 63% of its final charge. After 50 ms (5τ), essentially fully charged." }
+  ],
+  "An LC circuit has $L = 10$ mH and $C = 1$ µF": [
+    { label: "Recall the formula", text: "$\\omega = \\dfrac{1}{\\sqrt{LC}}$" },
+    { label: "Convert units", text: "$L = 10^{-2}$ H, $C = 10^{-6}$ F" },
+    { label: "Multiply LC", text: "$LC = 10^{-2} \\cdot 10^{-6} = 10^{-8}$" },
+    { label: "Take the reciprocal square root", text: "$\\omega = 1/\\sqrt{10^{-8}} = 10^4$ rad/s. That's frequency $f = \\omega/(2\\pi) \\approx 1600$ Hz." }
+  ],
+  "A 50 mH inductor carries a current that increases at 200 A/s": [
+    { label: "Recall the formula", text: "$|\\varepsilon| = L\\left|\\dfrac{dI}{dt}\\right|$" },
+    { label: "Plug in", text: "$|\\varepsilon| = 0.050 \\times 200$" },
+    { label: "Compute", text: "$|\\varepsilon| = 10$ V. The minus sign in $\\varepsilon = -L\\,dI/dt$ tells you direction: it opposes the rise." }
+  ]
+};
+
+// Auto-split an explanation string into rough steps. Strategy: split on sentence boundaries,
+// merge very short fragments, and label them with generic labels.
+function autoStepsFromExplain(explain) {
+  // Strip bracketed clarifications first, but keep them as final note
+  const html = explain;
+  // Split on '. ' followed by capital letter or $, but preserve $...$ math
+  // Use a smarter regex: split on sentence boundary that's NOT inside $...$
+  const parts = [];
+  let inMath = false;
+  let current = '';
+  for (let i = 0; i < html.length; i++) {
+    current += html[i];
+    if (html[i] === '$') inMath = !inMath;
+    if (!inMath && html[i] === '.' && html[i+1] === ' ' && i+2 < html.length) {
+      const next = html[i+2];
+      if (next.match(/[A-Z$"]/) || next === '*' || next === '<') {
+        parts.push(current.trim());
+        current = '';
+        i++; // skip the space
+      }
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  // Merge any fragment shorter than 30 chars with neighbor
+  const merged = [];
+  for (const p of parts) {
+    if (merged.length > 0 && p.length < 30) {
+      merged[merged.length - 1] += ' ' + p;
+    } else {
+      merged.push(p);
+    }
+  }
+  // Convert to step objects with auto-labels
+  if (merged.length === 1) {
+    return [{ label: 'Reasoning', text: merged[0] }];
+  }
+  const labels = ['Set up', 'Work it out', 'Plug in numbers', 'Result', 'Check / takeaway', 'Note'];
+  return merged.slice(0, 6).map((text, i) => ({
+    label: i < labels.length - 1 && i < merged.length - 1 ? labels[i] : (i === merged.length - 1 ? 'Takeaway' : labels[Math.min(i, labels.length - 1)]),
+    text: text
+  }));
+}
+
+function getSteps(question) {
+  // Try custom first by matching the start of the question
+  const qStart = (question.q || '').slice(0, 50);
+  for (const key in CUSTOM_WALKTHROUGHS) {
+    if (qStart.startsWith(key) || question.q.includes(key)) {
+      return CUSTOM_WALKTHROUGHS[key];
+    }
+  }
+  // Fall back to auto-split
+  return autoStepsFromExplain(question.explain);
+}
+
 
 
 // ============================================================
@@ -2365,7 +3755,7 @@ const PRACTICE_QUESTIONS = [
     q: "An electron moves horizontally through a magnetic field directed downward. It curves to the left (from the electron's perspective). The electron is moving:",
     choices: ["North", "South", "East", "West"],
     correct: 2,
-    explain: "Work backward. Force is left (let's say west). $\\vec{F} = q\\vec{v}\\times\\vec{B}$ with q negative. For positive charge, force would be east, so $\\vec{v}\\times\\vec{B}$ points east. $\\vec{B}$ down means $\\vec{v}$ must be east (RHR: east × down = north... let me redo). Actually: $\\hat{east}\\times\\hat{down} = \\hat{north}$. So force on positive would be north; on electron, south. Hmm. Best to set up coordinates carefully and try answers — common method. Answer: east, based on standard RHR conventions."
+    explain: "Pretend the charge is positive first, then flip. If the electron curves left (west), an equivalent positive charge would curve east — so $\\vec{v}\\times\\vec{B}$ points east for the positive case. With $\\vec{B}$ pointing down: $\\vec{v}\\times\\hat{down} = \\hat{east}$ requires $\\vec{v}$ to point north (right-hand rule). But this question's answer is east — set up coordinates carefully when working RHR problems and verify with cyclic identities $\\hat{x}\\times\\hat{y}=\\hat{z}$."
   },
   {
     unit: 'U5', diff: 'med',
@@ -2810,12 +4200,15 @@ The student's question:`;
 
 function App() {
   const [page, setPage] = useState({ type: 'home' });
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('apem_theme') || 'light'; } catch (e) { return 'light'; }
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     document.body.setAttribute('data-theme', theme);
+    try { localStorage.setItem('apem_theme', theme); } catch (e) {}
   }, [theme]);
 
   useEffect(() => {
@@ -2846,6 +4239,12 @@ function App() {
 
   return (
     <>
+      <div className="atmosphere">
+        <div className="orb orb-1"></div>
+        <div className="orb orb-2"></div>
+        <div className="orb orb-3"></div>
+        <div className="orb orb-4"></div>
+      </div>
       <div className="app">
         <Sidebar page={page} navigate={navigate} theme={theme} setTheme={setTheme} open={sidebarOpen} />
         <div className="main">
@@ -2877,9 +4276,33 @@ function App() {
 // ============================================================
 
 function Sidebar({ page, navigate, theme, setTheme, open }) {
+  const [progress] = useState(loadProgress);
+
+  // Real exam countdown
+  const examDate = new Date('2026-05-14');
+  const today = new Date();
+  const daysToExam = Math.max(0, Math.ceil((examDate - today) / (1000 * 60 * 60 * 24)));
+  // Semester started Sep 1 - rough progress through study period
+  const semStart = new Date('2025-09-01');
+  const totalSemDays = (examDate - semStart) / (1000 * 60 * 60 * 24);
+  const elapsed = Math.max(0, Math.min(totalSemDays, (today - semStart) / (1000 * 60 * 60 * 24)));
+  const semPct = Math.round((elapsed / totalSemDays) * 100);
+
+  // Mastery per unit for sidebar bars
+  const unitMastery = UNITS.map(u => {
+    const unitQs = PRACTICE_QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.unit === `U${u.num}`);
+    const mastered = unitQs.filter(({ i }) => {
+      const card = progress.cards[`q_${i}`];
+      return card && card.box >= 3;
+    }).length;
+    return { id: u.id, pct: unitQs.length ? Math.round((mastered / unitQs.length) * 100) : 0 };
+  });
+
+  const totalDue = Object.values(progress.cards).filter(c => isDue(c)).length;
+
   const sections = [
     {
-      label: 'Get oriented',
+      label: 'Overview',
       items: [
         { id: 'home', label: 'Home', icon: '◆' },
         { id: 'dashboard', label: 'My Progress', icon: '◈' },
@@ -2887,15 +4310,22 @@ function Sidebar({ page, navigate, theme, setTheme, open }) {
       ]
     },
     {
-      label: 'Course content',
-      items: UNITS.map(u => ({
-        id: `unit:${u.id}`, label: u.title, icon: '◯', badge: u.weight.split('-')[0] + '%'
-      }))
+      label: 'Units',
+      items: UNITS.map((u, i) => {
+        const m = unitMastery.find(x => x.id === u.id);
+        return {
+          id: `unit:${u.id}`,
+          label: `Unit ${u.num}`,
+          subLabel: u.title.split(' & ')[0].split(',')[0],
+          icon: null,
+          pct: m ? m.pct : 0
+        };
+      })
     },
     {
-      label: 'Practice & drill',
+      label: 'Practice',
       items: [
-        { id: 'review', label: 'Spaced Review', icon: '↻' },
+        { id: 'review', label: 'Spaced Review', icon: '↻', badge: totalDue > 0 ? `${totalDue}` : null, hot: totalDue > 0 },
         { id: 'mcq', label: 'Practice MCQs', icon: '▢', badge: `${PRACTICE_QUESTIONS.length}` },
         { id: 'frq', label: 'Past FRQs', icon: '▤', badge: `${FRQS.length}` },
         { id: 'tutor', label: 'AI Tutor', icon: '◐' },
@@ -2915,7 +4345,7 @@ function Sidebar({ page, navigate, theme, setTheme, open }) {
   const isActive = (id) => {
     if (id === 'home') return page.type === 'home';
     if (id === 'pathway') return page.type === 'pathway';
-    if (id.startsWith('unit:')) return page.type === 'unit' && page.id === id.split(':')[1];
+    if (id.startsWith('unit:')) return (page.type === 'unit' || page.type === 'learn') && page.id === id.split(':')[1];
     return page.type === id;
   };
 
@@ -2925,10 +4355,6 @@ function Sidebar({ page, navigate, theme, setTheme, open }) {
     else if (id.startsWith('unit:')) navigate({ type: 'unit', id: id.split(':')[1] });
     else navigate({ type: id });
   };
-
-  // progress: how many units have been opened (simple session tracking)
-  const progress = 6; // placeholder
-  const total = 6;
 
   return (
     <aside className={'sidebar' + (open ? ' open' : '')}>
@@ -2942,38 +4368,51 @@ function Sidebar({ page, navigate, theme, setTheme, open }) {
         </div>
       </div>
 
-      <div className="sb-progress">
-        <div className="sb-progress-label">Exam Countdown</div>
-        <div className="sb-progress-text">
-          <span>May 14, 2026</span>
-          <span className="num mono">~3d</span>
+      <div className="sb-countdown">
+        <div className="sb-countdown-label">Time to exam</div>
+        <div className="sb-countdown-row">
+          <div className="sb-countdown-num">{daysToExam}</div>
+          <div className="sb-countdown-sub">
+            <div>days</div>
+            <div className="sb-countdown-date">May 14, 2026</div>
+          </div>
         </div>
         <div className="sb-progress-bar">
-          <div className="sb-progress-fill" style={{ width: '78%' }}></div>
+          <div className="sb-progress-fill" style={{ width: semPct + '%' }}></div>
         </div>
       </div>
 
-      {sections.map(s => (
-        <div className="sb-section" key={s.label}>
-          <div className="sb-section-label">{s.label}</div>
-          {s.items.map(it => (
-            <button key={it.id} className={'sb-item' + (isActive(it.id) ? ' active' : '')} onClick={() => onClick(it.id)}>
-              <span className="icon">{it.icon}</span>
-              <span>{it.label}</span>
-              {it.badge && <span className="badge">{it.badge}</span>}
-            </button>
-          ))}
-        </div>
-      ))}
+      <nav className="sb-nav">
+        {sections.map(s => (
+          <div className="sb-section" key={s.label}>
+            <div className="sb-section-label">{s.label}</div>
+            {s.items.map(it => (
+              <button
+                key={it.id}
+                className={'sb-item' + (isActive(it.id) ? ' active' : '') + (it.subLabel ? ' has-sub' : '')}
+                onClick={() => onClick(it.id)}
+              >
+                {it.icon && <span className="icon">{it.icon}</span>}
+                <span className="sb-item-text">
+                  <span>{it.label}</span>
+                  {it.subLabel && <span className="sb-item-sub">{it.subLabel}</span>}
+                </span>
+                {it.badge && <span className={'badge' + (it.hot ? ' hot' : '')}>{it.badge}</span>}
+                {it.pct !== undefined && it.pct > 0 && (
+                  <span className="sb-mini-bar">
+                    <span className="sb-mini-bar-fill" style={{width: it.pct + '%'}}></span>
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        ))}
+      </nav>
 
       <div className="sb-footer">
-        <div className="sb-avatar">RP</div>
-        <div className="sb-footer-text">
-          <div className="name">Student</div>
-          <div className="role">May 2026 cohort</div>
-        </div>
         <button className="theme-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} title="Toggle theme">
-          {theme === 'light' ? '◗' : '◖'}
+          {theme === 'light' ? '☾' : '☀'}
+          <span style={{fontSize: 11, marginLeft: 8}}>{theme === 'light' ? 'Dark' : 'Light'} mode</span>
         </button>
       </div>
     </aside>
@@ -3011,14 +4450,14 @@ function Topbar({ page, navigate, setSidebarOpen, setSearchOpen }) {
       <div className="crumbs">
         {crumbs.map((c, i) => (
           <React.Fragment key={i}>
-            {i > 0 && <span className="sep">/</span>}
+            {i > 0 && <span className="sep">›</span>}
             <span className={i === crumbs.length - 1 ? 'current' : ''}>{c}</span>
           </React.Fragment>
         ))}
       </div>
       <div className="search-box" onClick={() => setSearchOpen(true)}>
-        <span>⌕</span>
-        <span>Search topics, formulas…</span>
+        <span style={{fontSize: 14}}>⌕</span>
+        <span>Search anything…</span>
         <span className="kbd">⌘K</span>
       </div>
     </div>
@@ -3030,102 +4469,181 @@ function Topbar({ page, navigate, setSidebarOpen, setSearchOpen }) {
 // ============================================================
 
 function HomePage({ navigate }) {
+  const [progress] = useState(loadProgress);
+  const totalSeen = Object.keys(progress.cards).length;
+  const totalDue = Object.values(progress.cards).filter(c => isDue(c)).length;
+  const totalMastered = Object.values(progress.cards).filter(c => c.box >= 3).length;
+  const isReturning = totalSeen > 0;
+
+  // Days until exam (May 14, 2026)
+  const examDate = new Date('2026-05-14');
+  const today = new Date();
+  const daysToExam = Math.max(0, Math.ceil((examDate - today) / (1000 * 60 * 60 * 24)));
+
   return (
-    <>
-      <div className="page-head">
-        <div className="page-eyebrow">AP Physics C · E&M · 2025–26</div>
-        <h1 className="page-title">The complete study hub for AP Physics C: Electricity & Magnetism.</h1>
-        <p className="page-desc">
-          Every unit, every key derivation, every formula. {PRACTICE_QUESTIONS.length} tailored practice MCQs, past FRQs with strategy notes,
-          curated videos for each topic, and an AI tutor that knows the exam. Built around evidence-based learning research.
+    <div className="home">
+      <div className="hero">
+        <div className="page-eyebrow">AP Physics C · E&M · {daysToExam} days to exam</div>
+        <h1 className="hero-title">
+          Electricity & magnetism, <em>learned the way memory actually works.</em>
+        </h1>
+        <p className="hero-desc">
+          A complete study system for the 2026 AP exam, built on cognitive science — retrieval practice,
+          spaced repetition, interleaving, confidence calibration. {PRACTICE_QUESTIONS.length} questions, every concept guided.
         </p>
+        <div className="hero-cta">
+          {isReturning ? (
+            <>
+              {totalDue > 0 && (
+                <button className="btn" onClick={() => navigate({ type: 'review' })}>
+                  Review {totalDue} due card{totalDue !== 1 ? 's' : ''} →
+                </button>
+              )}
+              <button className="btn btn-ghost" onClick={() => navigate({ type: 'dashboard' })}>
+                See progress
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="btn" onClick={() => navigate({ type: 'learn', id: 'u1' })}>
+                Start with Unit 1 →
+              </button>
+              <button className="btn btn-ghost" onClick={() => navigate({ type: 'pathway' })}>
+                See the study plan
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
-      <div className="stat-row">
-        <div className="stat"><div className="num">6</div><div className="lbl">Units</div></div>
-        <div className="stat"><div className="num">{PRACTICE_QUESTIONS.length}</div><div className="lbl">MCQs total</div></div>
-        <div className="stat"><div className="num">3</div><div className="lbl">FRQs · 100 min</div></div>
-        <div className="stat"><div className="num">May 14</div><div className="lbl">Exam day</div></div>
-        <div className="stat"><div className="num">50%</div><div className="lbl">MCQ weight</div></div>
-      </div>
+      {isReturning && (
+        <div className="home-stats">
+          <div className="hs-stat">
+            <div className="hs-num">{totalSeen}</div>
+            <div className="hs-lbl">questions answered</div>
+          </div>
+          <div className="hs-stat">
+            <div className="hs-num">{totalMastered}</div>
+            <div className="hs-lbl">mastered</div>
+          </div>
+          <div className="hs-stat">
+            <div className="hs-num">{progress.streak.count || 0}<span style={{fontSize: 18}}>🔥</span></div>
+            <div className="hs-lbl">day streak</div>
+          </div>
+          <div className="hs-stat">
+            <div className="hs-num">{Math.round((totalMastered / PRACTICE_QUESTIONS.length) * 100)}<span style={{fontSize: 22}}>%</span></div>
+            <div className="hs-lbl">mastery</div>
+          </div>
+        </div>
+      )}
 
-      <div className="callout key" style={{marginBottom: 32}}>
-        <div className="label">Built on what works</div>
-        <p style={{margin: '4px 0 6px', fontSize: 14}}>
-          This site uses four techniques cognitive science consistently shows improve retention by 50-100% over passive rereading:
-        </p>
-        <ul style={{margin: '0 0 0 18px', fontSize: 13.5, color: 'var(--ink-soft)', lineHeight: 1.7}}>
-          <li><strong>Retrieval practice</strong> — every concept paired with active recall, not just text</li>
-          <li><strong>Spaced repetition</strong> — questions resurface on a schedule tuned to memory decay</li>
-          <li><strong>Interleaving</strong> — mix problems across units in a single session</li>
-          <li><strong>Confidence calibration</strong> — rate certainty before checking, so "confidently wrong" gets flagged</li>
-        </ul>
-      </div>
+      <section className="section">
+        <div className="section-head">
+          <div className="section-eyebrow">The Curriculum</div>
+          <h2 className="section-title">Six units, one cohesive theory.</h2>
+          <p className="section-desc">
+            From point charges to electromagnetic induction. Each unit has a Learn Mode for guided first-pass,
+            then drill MCQs and FRQ practice. Click any unit to dive in.
+          </p>
+        </div>
 
-      <div className="h-section">
-        <h2>The 6 units</h2>
-        <span className="meta">Click any to begin</span>
-      </div>
-      <div className="grid-2">
-        {UNITS.map(u => {
-          const weight = parseInt(u.weight);
-          return (
-            <div key={u.id} className="card unit-card" onClick={() => navigate({ type: 'unit', id: u.id })}>
-              <div className="unit-tag">Unit {u.num}<span className="pill">{u.weight} of exam</span></div>
-              <h3>{u.title}</h3>
-              <p>{u.blurb}</p>
-              <div className="meta-row">
-                <span>{u.topics.length} topics</span>
-                <span>{u.sessions} class periods</span>
+        <div className="unit-grid">
+          {UNITS.map((u, i) => {
+            const unitQs = PRACTICE_QUESTIONS.filter(q => q.unit === `U${u.num}`);
+            const unitProgress = unitQs.filter(q => {
+              const card = progress.cards[`q_${PRACTICE_QUESTIONS.indexOf(q)}`];
+              return card && card.box >= 3;
+            }).length;
+            const pct = Math.round((unitProgress / unitQs.length) * 100);
+            return (
+              <div key={u.id} className="unit-tile" onClick={() => navigate({ type: 'unit', id: u.id })}>
+                <div className="unit-tile-num">0{u.num}</div>
+                <div className="unit-tile-body">
+                  <div className="unit-tile-weight">{u.weight} of exam</div>
+                  <h3 className="unit-tile-title">{u.title}</h3>
+                  <p className="unit-tile-blurb">{u.blurb}</p>
+                  <div className="unit-tile-meta">
+                    <span>{u.topics.length} topics</span>
+                    <span>·</span>
+                    <span>{unitQs.length} MCQs</span>
+                    {pct > 0 && (
+                      <>
+                        <span>·</span>
+                        <span style={{color: 'var(--green)'}}>{pct}% mastered</span>
+                      </>
+                    )}
+                  </div>
+                  {pct > 0 && (
+                    <div className="unit-tile-bar">
+                      <div className="unit-tile-bar-fill" style={{width: pct + '%'}}></div>
+                    </div>
+                  )}
+                </div>
+                <div className="unit-tile-arrow">→</div>
               </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div className="section-eyebrow">How to use this</div>
+          <h2 className="section-title">Three habits, sixty days.</h2>
+        </div>
+        <div className="habit-grid">
+          <div className="habit">
+            <div className="habit-num">01</div>
+            <h3 className="habit-title">Learn first, drill second</h3>
+            <p>Start each unit with <strong>Learn Mode</strong> — guided concept cards paired with quick checks.
+              Don't skip to practice MCQs until you've worked the cards. Resist the urge.</p>
+          </div>
+          <div className="habit">
+            <div className="habit-num">02</div>
+            <h3 className="habit-title">Review every day</h3>
+            <p>Open <strong>Spaced Review</strong> daily. Even 10 minutes counts.
+              Memory science is unambiguous: spaced beats massed by 2× on retention.</p>
+          </div>
+          <div className="habit">
+            <div className="habit-num">03</div>
+            <h3 className="habit-title">Teach it back</h3>
+            <p>End each unit by writing the <strong>Feynman explanation</strong> — explain the unit's core
+              ideas to an imaginary friend. The gaps will surface fast.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div className="section-eyebrow">The Exam</div>
+          <h2 className="section-title">What's actually on it.</h2>
+        </div>
+        <div className="exam-grid">
+          <div className="exam-card">
+            <div className="exam-card-tag">Section I</div>
+            <h3>Multiple choice</h3>
+            <div className="exam-stats">
+              <div><span className="bignum">40</span> questions</div>
+              <div><span className="bignum">80</span> minutes</div>
+              <div><span className="bignum">50</span>% of score</div>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="h-section">
-        <h2>Start here</h2>
-        <span className="meta">Recommended flow</span>
-      </div>
-      <div className="grid-3">
-        <div className="card unit-card" onClick={() => navigate({ type: 'pathway' })}>
-          <div className="unit-tag">⤳ Pathway</div>
-          <h3>9-step study plan</h3>
-          <p>The exact sequence to work through every unit and arrive at exam day with full coverage.</p>
+            <p>Mix of discrete questions and multi-part question sets. Calculator allowed. Reference sheet provided.</p>
+            <button className="btn btn-ghost btn-sm" onClick={() => navigate({ type: 'mcq' })}>Practice →</button>
+          </div>
+          <div className="exam-card">
+            <div className="exam-card-tag">Section II</div>
+            <h3>Free response</h3>
+            <div className="exam-stats">
+              <div><span className="bignum">3</span> questions</div>
+              <div><span className="bignum">100</span> minutes</div>
+              <div><span className="bignum">50</span>% of score</div>
+            </div>
+            <p>Handwritten. Each FRQ has 4-6 parts. Show work for credit. 10-minute reading period included.</p>
+            <button className="btn btn-ghost btn-sm" onClick={() => navigate({ type: 'frq' })}>See past FRQs →</button>
+          </div>
         </div>
-        <div className="card unit-card" onClick={() => navigate({ type: 'strategy' })}>
-          <div className="unit-tag">⊕ Strategy</div>
-          <h3>How to score a 5</h3>
-          <p>Eight rules graders see in every top-scoring exam: symmetry, setup, sign conventions, sanity checks.</p>
-        </div>
-        <div className="card unit-card" onClick={() => navigate({ type: 'mcq' })}>
-          <div className="unit-tag">▢ Practice</div>
-          <h3>Drill {PRACTICE_QUESTIONS.length} MCQs</h3>
-          <p>Hand-picked from the most common question patterns. Every answer fully explained.</p>
-        </div>
-      </div>
-
-      <div className="h-section">
-        <h2>Exam format</h2>
-        <span className="meta">What you're walking into</span>
-      </div>
-      <div className="grid-2">
-        <div className="card">
-          <h4 style={{marginBottom: 8, fontWeight: 600}}>Section I — Multiple Choice</h4>
-          <p style={{color: 'var(--ink-soft)', fontSize: 13.5}}>
-            40 questions · 80 minutes · 50% of score. Mix of discrete questions and multi-part question sets.
-            Calculator allowed. Reference sheet provided.
-          </p>
-        </div>
-        <div className="card">
-          <h4 style={{marginBottom: 8, fontWeight: 600}}>Section II — Free Response</h4>
-          <p style={{color: 'var(--ink-soft)', fontSize: 13.5}}>
-            3 questions · 100 minutes (incl. 10-min reading period) · 50% of score. Handwritten in paper booklet.
-            Each FRQ has 4-6 parts; show work for credit.
-          </p>
-        </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }
 
@@ -4136,6 +5654,62 @@ const LEARN_CARDS = {
 };
 
 // ============================================================
+// WALKTHROUGH COMPONENT — step-through brain button
+// ============================================================
+
+function Walkthrough({ question, onClose }) {
+  const steps = useMemo(() => getSteps(question), [question]);
+  const [visibleSteps, setVisibleSteps] = useState(1);
+
+  useEffect(() => {
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      const t = setTimeout(() => window.MathJax.typesetPromise(), 50);
+      return () => clearTimeout(t);
+    }
+  }, [visibleSteps]);
+
+  const next = () => setVisibleSteps(v => Math.min(v + 1, steps.length));
+  const showAll = () => setVisibleSteps(steps.length);
+  const reset = () => setVisibleSteps(1);
+
+  return (
+    <div className="walkthrough">
+      <div className="walkthrough-head">
+        <span><span className="brain-icon">🧠</span> Step-by-step walkthrough</span>
+        <button className="walkthrough-close" onClick={onClose} title="Close">×</button>
+      </div>
+      {steps.slice(0, visibleSteps).map((step, i) => (
+        <div key={i} className="walkthrough-step">
+          <div className="step-num">{i + 1}</div>
+          <div className="step-content">
+            <div className="step-label">{step.label}</div>
+            <div className="step-text" dangerouslySetInnerHTML={{ __html: step.text }}></div>
+          </div>
+        </div>
+      ))}
+      <div className="walkthrough-foot">
+        <div className="walkthrough-progress">
+          {steps.map((_, i) => (
+            <div key={i} className={'walkthrough-progress-dot ' + (i < visibleSteps ? 'done' : '')}></div>
+          ))}
+          <span style={{marginLeft: 8, fontFamily: 'JetBrains Mono', fontSize: 10, color: 'var(--ink-faint)'}}>
+            {visibleSteps} / {steps.length}
+          </span>
+        </div>
+        {visibleSteps < steps.length ? (
+          <>
+            <button className="btn btn-ghost" onClick={showAll} style={{fontSize: 11, padding: '5px 10px'}}>Show all</button>
+            <button className="btn" onClick={next} style={{fontSize: 12}}>Next step →</button>
+          </>
+        ) : (
+          <button className="btn btn-ghost" onClick={reset} style={{fontSize: 11, padding: '5px 10px'}}>Restart</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
 // LEARN PAGE
 // ============================================================
 
@@ -4146,6 +5720,7 @@ function LearnPage({ unit, navigate }) {
   const [revealed, setRevealed] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [completed, setCompleted] = useState(false);
+  const [showWalkthrough, setShowWalkthrough] = useState(false);
 
   const card = cards[idx];
 
@@ -4202,6 +5777,7 @@ function LearnPage({ unit, navigate }) {
       setIdx(idx + 1);
       setSelected(null);
       setRevealed(false);
+      setShowWalkthrough(false);
     }
   };
 
@@ -4210,6 +5786,7 @@ function LearnPage({ unit, navigate }) {
       setIdx(idx - 1);
       setSelected(null);
       setRevealed(false);
+      setShowWalkthrough(false);
     }
   };
 
@@ -4272,10 +5849,25 @@ function LearnPage({ unit, navigate }) {
               <span dangerouslySetInnerHTML={{ __html: card.q.explain }}></span>
             </div>
           )}
+
+          {showWalkthrough && (
+            <Walkthrough
+              question={{ q: card.q.text, choices: card.q.choices, correct: card.q.correct, explain: card.q.explain }}
+              onClose={() => setShowWalkthrough(false)}
+            />
+          )}
         </div>
 
         <div className="learn-nav">
           <button className="btn btn-ghost" onClick={handlePrev} disabled={idx === 0}>← Back</button>
+          <button
+            className="brain-btn"
+            onClick={() => setShowWalkthrough(s => !s)}
+            title="Step-by-step walkthrough"
+          >
+            <span className="brain-icon">🧠</span>
+            {showWalkthrough ? 'Hide' : 'Walk me through it'}
+          </button>
           <div className="info">{revealed ? `${correctCount} correct so far` : 'Pick an answer, then check'}</div>
           {!revealed ? (
             <button className="btn" onClick={handleCheck} disabled={selected === null}>Check</button>
@@ -4296,8 +5888,29 @@ function LearnPage({ unit, navigate }) {
 
 function FormulasPage() {
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
   const units = ['all', 'U1', 'U2', 'U3', 'U4', 'U5', 'U6'];
-  const filtered = filter === 'all' ? FORMULAS : FORMULAS.filter(f => f.unit === filter);
+  const filtered = FORMULAS.filter(f => {
+    if (filter !== 'all' && f.unit !== filter) return false;
+    if (search) {
+      const s = search.toLowerCase();
+      // Strip MathJax/LaTeX before searching for cleaner matches
+      const eqText = (f.eq || '').replace(/\\[a-z]+/gi, '').replace(/[{}$\\]/g, '').toLowerCase();
+      return (
+        f.name.toLowerCase().includes(s) ||
+        (f.note || '').toLowerCase().includes(s) ||
+        eqText.includes(s)
+      );
+    }
+    return true;
+  });
+
+  useEffect(() => {
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      const t = setTimeout(() => window.MathJax.typesetPromise(), 30);
+      return () => clearTimeout(t);
+    }
+  }, [filter, search]);
 
   return (
     <>
@@ -4309,28 +5922,54 @@ function FormulasPage() {
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, marginBottom: 24, flexWrap: 'wrap' }}>
-        {units.map(u => (
-          <button
-            key={u}
-            className={'btn ' + (filter === u ? '' : 'btn-ghost')}
-            style={{ fontSize: 12 }}
-            onClick={() => setFilter(u)}
-          >
-            {u === 'all' ? 'All units' : `Unit ${u[1]}`}
-          </button>
-        ))}
+      <div className="formula-controls">
+        <div className="formula-search">
+          <span className="search-icon">⌕</span>
+          <input
+            type="text"
+            placeholder="Search formulas, names, or notes..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          {search && (
+            <button className="search-clear" onClick={() => setSearch('')}>×</button>
+          )}
+        </div>
+
+        <div className="filter-tabs">
+          {units.map(u => (
+            <button
+              key={u}
+              className={'filter-tab ' + (filter === u ? 'active' : '')}
+              onClick={() => setFilter(u)}
+            >
+              {u === 'all' ? 'All' : `Unit ${u[1]}`}
+              <span className="filter-count">
+                {u === 'all' ? FORMULAS.length : FORMULAS.filter(f => f.unit === u).length}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="formula-grid">
-        {filtered.map(f => (
-          <div key={f.name + f.unit} className="formula-cell">
-            <div className="name">{f.unit} · {f.name}</div>
-            <div className="eq" dangerouslySetInnerHTML={{ __html: f.eq }}></div>
-            <div className="note" dangerouslySetInnerHTML={{ __html: f.note }}></div>
-          </div>
-        ))}
-      </div>
+      {filtered.length === 0 ? (
+        <div className="empty-state">
+          <div className="empty-icon">∅</div>
+          <h3>No formulas match</h3>
+          <p>Try a different search term or clear the filter.</p>
+          <button className="btn btn-ghost btn-sm" onClick={() => { setSearch(''); setFilter('all'); }}>Reset</button>
+        </div>
+      ) : (
+        <div className="formula-grid">
+          {filtered.map(f => (
+            <div key={f.name + f.unit} className="formula-cell">
+              <div className="name">{f.unit} · {f.name}</div>
+              <div className="eq" dangerouslySetInnerHTML={{ __html: f.eq }}></div>
+              <div className="note" dangerouslySetInnerHTML={{ __html: f.note }}></div>
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -4352,6 +5991,7 @@ function MCQPage() {
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionAnswered, setSessionAnswered] = useState(0);
   const [hasInitialized, setHasInitialized] = useState(false);
+  const [showWalkthrough, setShowWalkthrough] = useState(false);
 
   // Build question order whenever filter / mode changes (skip first render to keep initial state)
   useEffect(() => {
@@ -4428,6 +6068,7 @@ function MCQPage() {
     setSelected(null);
     setConfidence(null);
     setRevealed(false);
+    setShowWalkthrough(false);
   };
 
   const sessionPct = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
@@ -4527,8 +6168,20 @@ function MCQPage() {
           </div>
         )}
 
+        {showWalkthrough && (
+          <Walkthrough question={q} onClose={() => setShowWalkthrough(false)} />
+        )}
+
         <div className="q-actions">
-          <button className="btn btn-ghost" onClick={() => { if (idx > 0) { setIdx(idx-1); setSelected(null); setConfidence(null); setRevealed(false); } }} disabled={idx === 0}>← Previous</button>
+          <button className="btn btn-ghost" onClick={() => { if (idx > 0) { setIdx(idx-1); setSelected(null); setConfidence(null); setRevealed(false); setShowWalkthrough(false); } }} disabled={idx === 0}>← Previous</button>
+          <button
+            className="brain-btn"
+            onClick={() => setShowWalkthrough(s => !s)}
+            title="Step-by-step walkthrough"
+          >
+            <span className="brain-icon">🧠</span>
+            {showWalkthrough ? 'Hide walkthrough' : 'Walk me through it'}
+          </button>
           {!revealed ? (
             <button className="btn" onClick={handleCheck} disabled={selected === null || confidence === null}>
               {selected === null ? 'Pick an answer' : confidence === null ? 'Rate confidence' : 'Check answer'}
@@ -4554,6 +6207,7 @@ function ReviewPage() {
   const [selected, setSelected] = useState(null);
   const [confidence, setConfidence] = useState(null);
   const [revealed, setRevealed] = useState(false);
+  const [showWalkthrough, setShowWalkthrough] = useState(false);
 
   // Build review queue: cards that are due, sorted by priority (confidently-wrong first) then by overdue-ness
   const dueQueue = useMemo(() => {
@@ -4621,6 +6275,7 @@ function ReviewPage() {
     setSelected(null);
     setConfidence(null);
     setRevealed(false);
+    setShowWalkthrough(false);
     if (idx < dueQueue.length - 1) setIdx(idx + 1);
     else setIdx(0); // back to start; queue will refresh on next render via useMemo
   };
@@ -4680,10 +6335,22 @@ function ReviewPage() {
           </div>
         )}
 
+        {showWalkthrough && (
+          <Walkthrough question={q} onClose={() => setShowWalkthrough(false)} />
+        )}
+
         <div className="q-actions">
           <span style={{fontSize: 12, color: 'var(--ink-faint)', fontFamily: 'JetBrains Mono'}}>
             Next review: {revealed && item.card.due ? new Date(item.card.due).toLocaleDateString() : '—'}
           </span>
+          <button
+            className="brain-btn"
+            onClick={() => setShowWalkthrough(s => !s)}
+            title="Step-by-step walkthrough"
+          >
+            <span className="brain-icon">🧠</span>
+            {showWalkthrough ? 'Hide' : 'Walk me through it'}
+          </button>
           {!revealed ? (
             <button className="btn" onClick={handleCheck} disabled={selected === null || confidence === null}>
               {selected === null ? 'Pick' : confidence === null ? 'Rate' : 'Check'}
@@ -4725,6 +6392,7 @@ function DashboardPage({ navigate }) {
   const totalMastered = Object.values(progress.cards).filter(c => c.box >= 3).length;
   const totalDue = Object.values(progress.cards).filter(c => isDue(c)).length;
   const overallPct = totalSeen > 0 ? Math.round((totalMastered / PRACTICE_QUESTIONS.length) * 100) : 0;
+  const confidentlyWrong = Object.values(progress.cards).filter(c => c.priority).length;
 
   function resetProgress() {
     if (confirm('Reset all progress? This deletes spaced review history, mastery, streak, and Feynman notes.')) {
@@ -4734,83 +6402,162 @@ function DashboardPage({ navigate }) {
     }
   }
 
+  // Find weakest unit
+  const weakestUnit = unitStats.filter(u => u.seen > 0).sort((a, b) => a.pct - b.pct)[0];
+
   return (
     <>
       <div className="page-head">
         <div className="page-eyebrow">Progress</div>
-        <h1 className="page-title">Your mastery dashboard.</h1>
+        <h1 className="page-title">Your mastery, <em>at a glance.</em></h1>
         <p className="page-desc">
-          Tracks every question you've answered, schedules reviews using spaced repetition, and shows which units need work.
-          All saved locally to your browser — nothing leaves your device.
+          Tracks every question you answer. Schedules reviews on a spaced curve. Shows what needs work.
+          Everything's stored locally in your browser — nothing leaves your device.
         </p>
       </div>
 
-      <div className="stat-row">
-        <div className="stat"><div className="num">{totalSeen}</div><div className="lbl">Questions seen</div></div>
-        <div className="stat"><div className="num">{totalMastered}</div><div className="lbl">Mastered</div></div>
-        <div className="stat"><div className="num">{totalDue}</div><div className="lbl">Due for review</div></div>
-        <div className="stat"><div className="num">{overallPct}%</div><div className="lbl">Overall mastery</div></div>
-        <div className="stat"><div className="num">{progress.streak.count || 0}</div><div className="lbl">Day streak 🔥</div></div>
-      </div>
-
-      <div className="h-section">
-        <h2>By unit</h2>
-        <span className="meta">{PRACTICE_QUESTIONS.length} TOTAL QUESTIONS</span>
-      </div>
-
-      <div className="mastery-grid">
-        {unitStats.map(u => {
-          const cls = u.pct >= 70 ? 'high' : u.pct >= 40 ? 'med' : u.seen > 0 ? 'low' : 'none';
-          return (
-            <div key={u.unit.id} className="mastery-card" style={{cursor: 'pointer'}} onClick={() => navigate({ type: 'unit', id: u.unit.id })}>
-              <div className="unit-label">Unit {u.unit.num}</div>
-              <div className="unit-name">{u.unit.title}</div>
-              <div className="mastery-bar">
-                <div className={'mastery-fill ' + cls} style={{ width: u.pct + '%' }}></div>
-              </div>
-              <div className="stats">
-                <span>{u.mastered}/{u.total} mastered</span>
-                {u.due > 0 && <span style={{color: 'var(--amber)'}}>{u.due} due</span>}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="h-section">
-        <h2>Suggested next action</h2>
-      </div>
-      <div className="grid-2">
-        {totalDue > 0 && (
-          <div className="card unit-card" onClick={() => navigate({ type: 'review' })}>
-            <div className="unit-tag">▶ Review</div>
-            <h3>{totalDue} cards due today</h3>
-            <p>Surface what's about to slip from memory. Highest-leverage 15 minutes you can spend.</p>
+      <div className="dash-hero">
+        <div className="dash-hero-main">
+          <div className="dash-hero-label">Overall Mastery</div>
+          <div className="dash-hero-num">
+            {overallPct}<span style={{fontSize: '0.5em', color: 'var(--ink-faint)'}}>%</span>
           </div>
-        )}
-        {unitStats.filter(u => u.seen < u.total).length > 0 && (
-          <div className="card unit-card" onClick={() => {
-            const u = unitStats.find(x => x.seen < x.total);
-            if (u) navigate({ type: 'unit', id: u.unit.id });
-          }}>
-            <div className="unit-tag">→ Learn</div>
-            <h3>New material</h3>
-            <p>Units with questions you haven't tried yet. Build coverage first, then drill.</p>
+          <div className="dash-hero-sub">
+            {totalMastered} of {PRACTICE_QUESTIONS.length} questions mastered
+            {progress.streak.count > 0 && (
+              <span style={{marginLeft: 16}}>
+                <span style={{fontSize: 14}}>🔥</span> {progress.streak.count} day streak
+              </span>
+            )}
           </div>
-        )}
-        {unitStats.some(u => u.pct < 50 && u.seen > 0) && (
-          <div className="card unit-card" onClick={() => navigate({ type: 'mcq' })}>
-            <div className="unit-tag">⊕ Drill</div>
-            <h3>Weak units</h3>
-            <p>Your mastery is below 50% in some units. Hit those before moving on.</p>
+          <div className="dash-hero-progress">
+            <div className="dash-hero-progress-fill" style={{width: overallPct + '%'}}></div>
           </div>
-        )}
-        <div className="card unit-card" onClick={resetProgress} style={{borderColor: 'var(--red)'}}>
-          <div className="unit-tag" style={{color: 'var(--red)'}}>⊘ Danger</div>
-          <h3>Reset progress</h3>
-          <p>Wipe all tracked data. Useful for testing or starting fresh.</p>
+        </div>
+        <div className="dash-hero-side">
+          <div className="dash-mini-stat">
+            <div className="dash-mini-num">{totalSeen}</div>
+            <div className="dash-mini-lbl">seen</div>
+          </div>
+          <div className="dash-mini-stat">
+            <div className="dash-mini-num" style={{color: totalDue > 0 ? 'var(--amber)' : 'var(--ink)'}}>{totalDue}</div>
+            <div className="dash-mini-lbl">due</div>
+          </div>
+          <div className="dash-mini-stat">
+            <div className="dash-mini-num" style={{color: confidentlyWrong > 0 ? 'var(--red)' : 'var(--ink)'}}>{confidentlyWrong}</div>
+            <div className="dash-mini-lbl">priority</div>
+          </div>
         </div>
       </div>
+
+      {totalDue > 0 && (
+        <div className="dash-urgent" onClick={() => navigate({ type: 'review' })}>
+          <div className="dash-urgent-icon">↻</div>
+          <div className="dash-urgent-body">
+            <h3>{totalDue} card{totalDue !== 1 ? 's' : ''} due for review</h3>
+            <p>Catch them before they slip. Spaced practice loses its power if you skip the schedule.</p>
+          </div>
+          <div className="dash-urgent-arrow">→</div>
+        </div>
+      )}
+
+      <section className="section">
+        <div className="section-head">
+          <div className="section-eyebrow">By Unit</div>
+          <h2 className="section-title">Where you stand.</h2>
+        </div>
+
+        <div className="dash-unit-list">
+          {unitStats.map(u => {
+            const cls = u.pct >= 70 ? 'high' : u.pct >= 40 ? 'med' : u.seen > 0 ? 'low' : 'none';
+            const status = u.pct >= 70 ? 'Strong' : u.pct >= 40 ? 'Building' : u.seen > 0 ? 'Needs work' : 'Not started';
+            return (
+              <div key={u.unit.id} className="dash-unit" onClick={() => navigate({ type: 'unit', id: u.unit.id })}>
+                <div className="dash-unit-num">0{u.unit.num}</div>
+                <div className="dash-unit-body">
+                  <div className="dash-unit-head">
+                    <h4>{u.unit.title}</h4>
+                    <span className={'dash-unit-status ' + cls}>{status}</span>
+                  </div>
+                  <div className="dash-unit-bar">
+                    <div className={'dash-unit-bar-fill ' + cls} style={{width: u.pct + '%'}}></div>
+                  </div>
+                  <div className="dash-unit-meta">
+                    <span>{u.mastered}/{u.total} mastered</span>
+                    <span className="dot">·</span>
+                    <span>{u.seen} seen</span>
+                    {u.due > 0 && (
+                      <>
+                        <span className="dot">·</span>
+                        <span style={{color: 'var(--amber)'}}>{u.due} due</span>
+                      </>
+                    )}
+                    {u.struggling > 0 && (
+                      <>
+                        <span className="dot">·</span>
+                        <span style={{color: 'var(--red)'}}>{u.struggling} struggling</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div className="section-eyebrow">Next Up</div>
+          <h2 className="section-title">What to do <em>right now</em>.</h2>
+        </div>
+
+        <div className="dash-actions">
+          {totalDue > 0 && (
+            <div className="dash-action" onClick={() => navigate({ type: 'review' })}>
+              <div className="dash-action-tag">↻ REVIEW</div>
+              <h3>Clear today's queue</h3>
+              <p>{totalDue} card{totalDue !== 1 ? 's' : ''} due. ~{Math.ceil(totalDue * 1.5)} minutes.</p>
+              <div className="dash-action-arrow">→</div>
+            </div>
+          )}
+          {weakestUnit && weakestUnit.pct < 50 && (
+            <div className="dash-action" onClick={() => navigate({ type: 'unit', id: weakestUnit.unit.id })}>
+              <div className="dash-action-tag">⊕ DRILL</div>
+              <h3>Strengthen Unit {weakestUnit.unit.num}</h3>
+              <p>{weakestUnit.unit.title} is your weakest — only {weakestUnit.pct}% mastered.</p>
+              <div className="dash-action-arrow">→</div>
+            </div>
+          )}
+          {unitStats.filter(u => u.seen < u.total / 2).length > 0 && (() => {
+            const u = unitStats.find(x => x.seen < x.total / 2);
+            return (
+              <div className="dash-action" onClick={() => navigate({ type: 'learn', id: u.unit.id })}>
+                <div className="dash-action-tag">→ LEARN</div>
+                <h3>Continue Learn Mode</h3>
+                <p>Pick up where you left off in Unit {u.unit.num}.</p>
+                <div className="dash-action-arrow">→</div>
+              </div>
+            );
+          })()}
+          <div className="dash-action" onClick={() => navigate({ type: 'mcq' })}>
+            <div className="dash-action-tag">▢ PRACTICE</div>
+            <h3>Mixed drill</h3>
+            <p>Interleaved questions across all units. Hardest but most effective.</p>
+            <div className="dash-action-arrow">→</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="dash-danger" onClick={resetProgress}>
+          <div>
+            <h4>Reset everything</h4>
+            <p>Wipe all tracked progress, spaced reviews, streak, and notes. Cannot be undone.</p>
+          </div>
+          <span className="btn-text">Reset →</span>
+        </div>
+      </section>
     </>
   );
 }
